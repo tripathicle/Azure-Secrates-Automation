@@ -1,0 +1,39 @@
+azure:
+  tenant_id: "${AZURE_TENANT_ID}"
+  client_id: "${AZURE_CLIENT_ID}"
+  client_secret: "${AZURE_CLIENT_SECRET}"
+  use_managed_identity: false
+
+# days before expiry to notify
+thresholds_days: [15, 7, 2]
+
+notification:
+  teams_webhook_url: "${TEAMS_WEBHOOK_URL}"
+  email:
+    enabled: false
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_username: "${SMTP_USERNAME}"
+    smtp_password: "${SMTP_PASSWORD}"
+    from_address: "${SMTP_FROM}"
+    to_addresses: "${NOTIFY_EMAIL_TO}"
+
+ticketing:
+  adapter: "local"   # local | github | azure_devops | jira | servicenow
+  local:
+    path: "./data/tickets.json"
+
+state:
+  backend: "sqlite"   # sqlite (local) | azure_table (Azure Functions)
+  db_path: "./data/state.db"
+  # connection_string: "${AZURE_STORAGE_CONNECTION_STRING}"
+  # table_name: "SecretExpiryState"
+
+rotation:
+  enabled: false          # opt-in: automatic secret rotation
+  validity_days: 365
+  store_in_key_vault: true
+  key_vault_url: "${KEY_VAULT_URL}"
+  remove_old_immediately: false   # keep old secret for grace period by default
+
+dry_run: false
