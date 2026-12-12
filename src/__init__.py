@@ -1,0 +1,1 @@
+"""Azure service principal secret expiry alert automation."""
